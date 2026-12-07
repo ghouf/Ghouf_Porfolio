@@ -1,14 +1,11 @@
 import { drawIllustrations } from './art.js';
-import { createSound } from './sound.js';
 
 const views = new Map([...document.querySelectorAll('[data-view]')].map(view => [view.dataset.view, view]));
 const cards = [...document.querySelectorAll('.focus-card')];
-const tabs = [...document.querySelectorAll('nav a')];
+const tabs = [...document.querySelectorAll('.topbar nav a')];
 const main = document.querySelector('main');
-const soundButton = document.querySelector('.sound');
-const soundState = document.querySelector('#sound-state');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const soundtrack = createSound();
+const aboutViews = new Set(['experience', 'clubs', 'hackathons', 'certifications']);
 const sweep = document.createElement('div');
 sweep.className = 'sweep';
 sweep.setAttribute('aria-hidden', 'true');
@@ -17,6 +14,7 @@ document.body.append(sweep);
 let activeView;
 let selectedCard = 0;
 let transition;
+let activatingLink;
 
 function selectCard(index, focus = false) {
   selectedCard = (index + cards.length) % cards.length;
@@ -30,8 +28,9 @@ function route() {
 }
 
 function showView(next, moveFocus) {
+  const previous = activeView;
   activeView = next;
-  const activeTab = ['data', 'ai', 'systems'].includes(next) ? 'projects' : next;
+  const activeTab = aboutViews.has(next) ? 'about' : ['data', 'ai', 'systems'].includes(next) ? 'projects' : next;
   for (const [name, view] of views) {
     view.hidden = name !== next;
     view.classList.toggle('view-enter', moveFocus && name === next);
@@ -42,19 +41,22 @@ function showView(next, moveFocus) {
   }
   if (!moveFocus) return;
 
-  if (next === 'home') cards[selectedCard].focus({ preventScroll: true });
-  else views.get(next).querySelector('h2').focus({ preventScroll: true });
   window.scrollTo(0, 0);
+  if (next === 'home') {
+    cards[selectedCard].focus({ preventScroll: true });
+  } else if (next === 'about' && aboutViews.has(previous)) {
+    document.querySelector(`.profile-menu a[href="#${previous}"]`).focus();
+  } else {
+    views.get(next).querySelector('h2').focus({ preventScroll: true });
+  }
 }
 
 function navigate(next, trigger) {
-  clearTimeout(transition);
-  cards.forEach(card => card.classList.remove('is-activating'));
-  sweep.classList.remove('is-moving');
+  resetTransition();
   if (next === activeView) return;
 
-  soundtrack.cue();
   if (!reducedMotion.matches) {
+    activatingLink = trigger;
     trigger?.classList.add('is-activating');
     // Restart the sweep even when a visitor selects two destinations in quick succession.
     void sweep.offsetWidth;
@@ -62,11 +64,19 @@ function navigate(next, trigger) {
   }
   const commit = () => {
     trigger?.classList.remove('is-activating');
+    activatingLink = undefined;
     history.pushState(null, '', '#' + next);
     showView(next, true);
   };
   if (reducedMotion.matches) commit();
   else transition = setTimeout(commit, 160);
+}
+
+function resetTransition() {
+  clearTimeout(transition);
+  activatingLink?.classList.remove('is-activating');
+  activatingLink = undefined;
+  sweep.classList.remove('is-moving');
 }
 
 document.addEventListener('click', event => {
@@ -82,7 +92,7 @@ document.addEventListener('click', event => {
   event.preventDefault();
   const index = cards.indexOf(link);
   if (index !== -1) selectCard(index);
-  navigate(link.hash.slice(1), index === -1 ? null : link);
+  navigate(link.hash.slice(1), link);
 });
 
 cards.forEach((card, index) => {
@@ -96,7 +106,7 @@ document.addEventListener('keydown', event => {
   if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.defaultPrevented) return;
   if (event.key === 'Escape' && activeView !== 'home') {
     event.preventDefault();
-    navigate('home');
+    navigate(aboutViews.has(activeView) ? 'about' : 'home');
     return;
   }
   if (activeView !== 'home') return;
@@ -114,24 +124,9 @@ document.addEventListener('keydown', event => {
 });
 
 window.addEventListener('hashchange', () => {
-  clearTimeout(transition);
-  sweep.classList.remove('is-moving');
-  cards.forEach(card => card.classList.remove('is-activating'));
+  resetTransition();
   const next = route();
   if (next !== activeView) showView(next, true);
-});
-
-soundButton.addEventListener('click', async () => {
-  soundButton.disabled = true;
-  try {
-    const enabled = await soundtrack.toggle();
-    soundButton.setAttribute('aria-pressed', String(enabled));
-    soundState.textContent = enabled ? 'on' : 'off';
-  } catch {
-    soundState.textContent = 'unavailable';
-  } finally {
-    soundButton.disabled = false;
-  }
 });
 
 document.documentElement.classList.add('enhanced');

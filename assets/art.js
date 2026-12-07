@@ -1,7 +1,7 @@
 const illustrations = {
-  data: { ink: '#f7c65c', draw: drawPipeline },
-  ai: { ink: '#c8b6ff', draw: drawModel },
-  systems: { ink: '#9be0ca', draw: drawDevice }
+  data: { ink: '#c4a4ff', draw: drawPipeline },
+  ai: { ink: '#efafff', draw: drawModel },
+  systems: { ink: '#acaaff', draw: drawDevice }
 };
 
 function path(ctx, points, fill) {

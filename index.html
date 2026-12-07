@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101113">
+  <meta name="theme-color" content="#130d20">
   <meta name="description" content="Ghoufrane Bendahmane’s portfolio in data engineering, applied AI, backend development and IoT.">
   <title>Ghoufrane Bendahmane · Portfolio</title>
   <link rel="stylesheet" href="./styles.css">
@@ -20,10 +20,6 @@
         <a href="#projects">Projects</a>
         <a href="#contact">Contact</a>
       </nav>
-      <button class="sound" type="button" aria-pressed="false" aria-label="Sound">
-        <span class="sound-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-        <span>Sound <span id="sound-state">off</span></span>
-      </button>
     </div>
   </header>
 
@@ -72,24 +68,99 @@
     <section class="dossier" data-view="about" aria-labelledby="about-heading">
       <div class="panel-top"><p class="eyebrow">PROFILE</p><a class="back" href="#home">← Back <kbd>Esc</kbd></a></div>
       <h2 id="about-heading" tabindex="-1">About me</h2>
-      <p class="lede">I study Big Data &amp; IoT at ENSAM Casablanca. I’m interested in how data systems and machine learning can support better decisions in commerce, connected devices, and creative technology.</p>
-      <h3 class="section-label">Experience &amp; leadership</h3>
-      <div class="timeline">
-        <article><p>2026</p><div><h3>BACK2REVENGE</h3><p>Backend and data development for an esports platform. I modeled PostgreSQL data with Prisma and Supabase and implemented role-based access and row-level security.</p></div></article>
-        <article><p>2026</p><div><h3>Video Games Engineers</h3><p>As club president, I coordinated workshops and group projects for a university game development community.</p></div></article>
-        <article><p>2025–26</p><div><h3>JLM ENSAM Casablanca</h3><p>I led media and communications for Greenovators, a student initiative focused on environmental innovation.</p></div></article>
-        <article><p>2025</p><div><h3>CHU Mohammed VI Oujda</h3><p>During my full-stack internship, I built an application for managing interns and tracking tasks across staff roles with Symfony, MySQL, Twig, and Bootstrap.</p></div></article>
+      <div class="bio">
+        <p class="lede">I’m a master’s student in Big Data &amp; IoT at ENSAM Casablanca, with a background in data management, statistics, analytics, and software development. I’m interested in how data can improve decisions and user experiences, especially in media, games, and other interactive products.</p>
+        <p class="lede">My projects span real-time data pipelines, Arabic NLP, model deployment and monitoring, and connected devices. I enjoy working across that whole chain, from modeling a database or capturing sensor readings to testing how well a prediction holds up on new data.</p>
       </div>
+      <nav class="profile-menu" aria-label="Explore my profile">
+        <a class="profile-link" href="#experience"><strong>Professional experience</strong><small>Esports backend and hospital software</small><b aria-hidden="true">↗</b></a>
+        <a class="profile-link" href="#clubs"><strong>Club activities</strong><small>Game development and student leadership</small><b aria-hidden="true">↗</b></a>
+        <a class="profile-link" href="#hackathons"><strong>Hackathons</strong><small>Tarkiz, a classroom analytics prototype</small><b aria-hidden="true">↗</b></a>
+        <a class="profile-link" href="#certifications"><strong>Certifications</strong><small>Keras, MongoDB, Agile, and French</small><b aria-hidden="true">↗</b></a>
+      </nav>
+    </section>
+
+    <section class="dossier profile-detail" data-view="experience" aria-labelledby="experience-heading">
+      <div class="panel-top"><p class="eyebrow">ABOUT / WORK</p><a class="back" href="#about">← About <kbd>Esc</kbd></a></div>
+      <h2 id="experience-heading" tabindex="-1">Professional experience</h2>
+      <div class="timeline">
+        <article><p>From Jun 2026</p><div><h3>BACK2REVENGE</h3><p class="role">Backend &amp; data developer intern</p><p>I designed the PostgreSQL schema for users, teams, tournaments, academy enrollments, and orders with Prisma and Supabase. I implemented authentication, role-based access, and row-level security, and maintained migrations and API integrations for the esports platform.</p></div></article>
+        <article><p>Apr–Jun 2025</p><div><h3>CHU Mohammed VI Oujda</h3><p class="role">Full-stack web developer intern</p><p>I built an intern management application for HR staff, secretaries, and interns to track assignments and progress. I used Symfony and MySQL for the backend and Twig, Bootstrap, and JavaScript for the interface.</p></div></article>
+      </div>
+    </section>
+
+    <section class="dossier profile-detail" data-view="clubs" aria-labelledby="clubs-heading">
+      <div class="panel-top"><p class="eyebrow">ABOUT / COMMUNITY</p><a class="back" href="#about">← About <kbd>Esc</kbd></a></div>
+      <h2 id="clubs-heading" tabindex="-1">Club activities</h2>
+      <div class="timeline">
+        <article><p>Jan–Aug 2026</p><div><h3>Video Games Engineers</h3><p class="role">President</p><p>I coordinated workshops, events, and group projects for students interested in making games. In April 2026, our club hosted LEVEL UP at ENSAM Casablanca, a conference about Morocco’s game industry and the role of AI in games.</p></div></article>
+        <article><p>2025–26</p><div><h3>Greenovators · JLM ENSAM Casablanca</h3><p class="role">Media &amp; communications lead</p><p>I created content and managed the project’s online presence to share its environmental innovation and sustainability work with the student community.</p></div></article>
+      </div>
+    </section>
+
+    <section class="dossier profile-detail" data-view="hackathons" aria-labelledby="hackathons-heading">
+      <div class="panel-top"><p class="eyebrow">ABOUT / BUILDS</p><a class="back" href="#about">← About <kbd>Esc</kbd></a></div>
+      <h2 id="hackathons-heading" tabindex="-1">Hackathons</h2>
+      <article class="case">
+        <p class="eyebrow">CODEX HACKATHON · DEC 2026</p>
+        <h3>Tarkiz</h3>
+        <p>A team prototype for instructors to review a class session. The project explored combining slide transitions, attendance check-ins, and aggregate classroom signals in a single dashboard. It also generated multiple-choice quizzes from lecture PDFs and presentations to help instructors see which topics students needed to revisit.</p>
+        <a class="action-link" href="https://github.com/ghouf/Tarkizz">View the team prototype ↗</a>
+      </article>
+    </section>
+
+    <section class="dossier profile-detail" data-view="certifications" aria-labelledby="certifications-heading">
+      <div class="panel-top"><p class="eyebrow">ABOUT / LEARNING</p><a class="back" href="#about">← About <kbd>Esc</kbd></a></div>
+      <h2 id="certifications-heading" tabindex="-1">Certifications</h2>
+      <div class="credential-grid">
+        <article class="case"><p class="eyebrow">DATACAMP · MAR 2026</p><h3>Advanced Deep Learning with Keras</h3><p>Building models with the Keras functional API, including networks with multiple inputs and outputs.</p></article>
+        <article class="case"><p class="eyebrow">DATACAMP · MAR 2026</p><h3>Image Modeling with Keras</h3><p>Training and evaluating convolutional neural networks for image modeling.</p></article>
+        <article class="case"><p class="eyebrow">DATACAMP · MAR 2026</p><h3>Recurrent Neural Networks (RNNs) for Language Modeling with Keras</h3><p>Using recurrent networks to model text sequences.</p></article>
+        <article class="case"><p class="eyebrow">MONGODB · DEC 2025</p><h3>Fundamentals of Data Transformation</h3><p>Reshaping and transforming data for document-based applications.</p></article>
+        <article class="case"><p class="eyebrow">MONGODB · NOV 2025</p><h3>From Relational Model (SQL) to MongoDB’s Document Model</h3><p>Translating relational schemas into practical MongoDB document models.</p></article>
+        <article class="case"><p class="eyebrow">UDEMY · OCT 2025</p><h3>Agile Fundamentals: Including Scrum &amp; Kanban</h3><p>Planning iterative work and coordinating delivery with Scrum and Kanban.</p></article>
+        <article class="case"><p class="eyebrow">INSTITUT FRANÇAIS DU MAROC</p><h3>Test de connaissance du français (TCF)</h3><p>French language proficiency assessment.</p></article>
+      </div>
+      <a class="action-link profile-source" href="https://www.linkedin.com/in/ghoufrane-bendahmane/">View profile on LinkedIn ↗</a>
     </section>
 
     <section class="dossier" data-view="skills" aria-labelledby="skills-heading">
       <div class="panel-top"><p class="eyebrow">TOOLKIT</p><a class="back" href="#home">← Back <kbd>Esc</kbd></a></div>
       <h2 id="skills-heading" tabindex="-1">Skills</h2>
-      <div class="details-grid">
-        <article class="case"><h3>Data platforms</h3><p>Python, SQL, Kafka, Spark, Hadoop, HBase, MongoDB, and PostgreSQL.</p></article>
-        <article class="case"><h3>Machine learning</h3><p>Scikit-learn, Keras, AraBERT, NLP, computer vision, and model evaluation.</p></article>
-        <article class="case"><h3>MLOps</h3><p>Docker, Jenkins, Prometheus, Grafana, Great Expectations, and Alibi Detect.</p></article>
-        <article class="case"><h3>Software &amp; IoT</h3><p>TypeScript, Spring Boot, Symfony, Supabase, Prisma, MicroPython, and Bluetooth Low Energy.</p></article>
+      <p class="lede">An experience scale based on project and coursework examples. 3/5 means hands-on use, and 4/5 means repeated use across projects or work.</p>
+      <div class="details-grid skill-grid">
+        <article class="case skill-group">
+          <h3>Data platforms</h3>
+          <ul>
+            <li><span>Python &amp; SQL</span><b>4 / 5</b><meter min="0" max="5" value="4" aria-label="Python and SQL experience">4 out of 5</meter></li>
+            <li><span>PostgreSQL &amp; data modeling</span><b>4 / 5</b><meter min="0" max="5" value="4" aria-label="PostgreSQL and data modeling experience">4 out of 5</meter></li>
+            <li><span>Kafka, Spark &amp; Hadoop</span><b>3 / 5</b><meter min="0" max="5" value="3" aria-label="Kafka, Spark and Hadoop experience">3 out of 5</meter></li>
+          </ul>
+        </article>
+        <article class="case skill-group">
+          <h3>Machine learning</h3>
+          <ul>
+            <li><span>NLP &amp; model evaluation</span><b>4 / 5</b><meter min="0" max="5" value="4" aria-label="NLP and model evaluation experience">4 out of 5</meter></li>
+            <li><span>Scikit-learn &amp; Keras</span><b>4 / 5</b><meter min="0" max="5" value="4" aria-label="Scikit-learn and Keras experience">4 out of 5</meter></li>
+            <li><span>Computer vision &amp; VLMs</span><b>3 / 5</b><meter min="0" max="5" value="3" aria-label="Computer vision and VLM experience">3 out of 5</meter></li>
+          </ul>
+        </article>
+        <article class="case skill-group">
+          <h3>MLOps</h3>
+          <ul>
+            <li><span>Docker &amp; Jenkins CI/CD</span><b>3 / 5</b><meter min="0" max="5" value="3" aria-label="Docker and Jenkins experience">3 out of 5</meter></li>
+            <li><span>Prometheus &amp; Grafana</span><b>3 / 5</b><meter min="0" max="5" value="3" aria-label="Prometheus and Grafana experience">3 out of 5</meter></li>
+            <li><span>Data quality &amp; drift detection</span><b>3 / 5</b><meter min="0" max="5" value="3" aria-label="Data quality and drift detection experience">3 out of 5</meter></li>
+          </ul>
+        </article>
+        <article class="case skill-group">
+          <h3>Software &amp; IoT</h3>
+          <ul>
+            <li><span>Supabase &amp; Prisma</span><b>4 / 5</b><meter min="0" max="5" value="4" aria-label="Supabase and Prisma experience">4 out of 5</meter></li>
+            <li><span>REST APIs &amp; backend frameworks</span><b>4 / 5</b><meter min="0" max="5" value="4" aria-label="REST API and backend framework experience">4 out of 5</meter></li>
+            <li><span>MicroPython, sensors &amp; BLE</span><b>3 / 5</b><meter min="0" max="5" value="3" aria-label="MicroPython, sensors and BLE experience">3 out of 5</meter></li>
+          </ul>
+        </article>
       </div>
     </section>
 
