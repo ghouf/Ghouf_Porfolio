@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101113">
+  <meta name="description" content="Ghoufrane Bendahmane’s portfolio in data engineering, applied AI, backend development and IoT.">
+  <title>Ghoufrane Bendahmane · Portfolio</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./assets/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="#home" aria-label="Ghouf portfolio home"><span aria-hidden="true">G<span>.</span></span> GHOUF</a>
+      <nav aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="sound" type="button" aria-pressed="false" aria-label="Sound">
+        <span class="sound-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span>Sound <span id="sound-state">off</span></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="shell" id="content" tabindex="-1">
+    <section class="home" data-view="home" aria-labelledby="home-heading">
+      <div class="hero">
+        <div>
+          <p class="eyebrow"><span></span> BIG DATA &amp; IoT · ENSAM CASABLANCA</p>
+          <h1 id="home-heading">Ghoufrane<br><em>Bendahmane</em></h1>
+        </div>
+        <div class="intro">
+          <p>I build data pipelines, train machine learning models, and develop the systems that put them to work.</p>
+          <a href="#contact" class="availability"><span></span> Seeking a January 2027 PFE internship <b aria-hidden="true">↗</b></a>
+        </div>
+      </div>
+
+      <div class="selector-heading">
+        <h2 id="focus-heading">Choose a focus</h2>
+        <span class="keyboard-help"><kbd>←</kbd> <kbd>→</kbd> Select <kbd>Enter</kbd> Open</span>
+      </div>
+      <div class="selector" aria-labelledby="focus-heading">
+        <a class="focus-card is-selected" href="#data">
+          <span class="card-frame" aria-hidden="true"></span>
+          <span class="card-index">01 <i></i> PIPELINES</span>
+          <canvas width="720" height="320" data-art="data" aria-hidden="true"></canvas>
+          <span class="card-copy"><strong>Data Engineering</strong><small>Streaming, data platforms &amp; MLOps</small></span>
+          <span class="card-action" aria-hidden="true">View projects <b>↗</b></span>
+        </a>
+        <a class="focus-card" href="#ai">
+          <span class="card-frame" aria-hidden="true"></span>
+          <span class="card-index">02 <i></i> MODELS</span>
+          <canvas width="720" height="320" data-art="ai" aria-hidden="true"></canvas>
+          <span class="card-copy"><strong>Applied AI</strong><small>Language, vision &amp; model evaluation</small></span>
+          <span class="card-action" aria-hidden="true">View projects <b>↗</b></span>
+        </a>
+        <a class="focus-card" href="#systems">
+          <span class="card-frame" aria-hidden="true"></span>
+          <span class="card-index">03 <i></i> SYSTEMS</span>
+          <canvas width="720" height="320" data-art="systems" aria-hidden="true"></canvas>
+          <span class="card-copy"><strong>Backend &amp; IoT</strong><small>Commerce software &amp; connected devices</small></span>
+          <span class="card-action" aria-hidden="true">View projects <b>↗</b></span>
+        </a>
+      </div>
+    </section>
+
+    <section class="dossier" data-view="about" aria-labelledby="about-heading">
+      <div class="panel-top"><p class="eyebrow">PROFILE</p><a class="back" href="#home">← Back <kbd>Esc</kbd></a></div>
+      <h2 id="about-heading" tabindex="-1">About me</h2>
+      <p class="lede">I study Big Data &amp; IoT at ENSAM Casablanca. I’m interested in how data systems and machine learning can support better decisions in commerce, connected devices, and creative technology.</p>
+      <h3 class="section-label">Experience &amp; leadership</h3>
+      <div class="timeline">
+        <article><p>2026</p><div><h3>BACK2REVENGE</h3><p>Backend and data development for an esports platform. I modeled PostgreSQL data with Prisma and Supabase and implemented role-based access and row-level security.</p></div></article>
+        <article><p>2026</p><div><h3>Video Games Engineers</h3><p>As club president, I coordinated workshops and group projects for a university game development community.</p></div></article>
+        <article><p>2025–26</p><div><h3>JLM ENSAM Casablanca</h3><p>I led media and communications for Greenovators, a student initiative focused on environmental innovation.</p></div></article>
+        <article><p>2025</p><div><h3>CHU Mohammed VI Oujda</h3><p>During my full-stack internship, I built an application for managing interns and tracking tasks across staff roles with Symfony, MySQL, Twig, and Bootstrap.</p></div></article>
+      </div>
+    </section>
+
+    <section class="dossier" data-view="skills" aria-labelledby="skills-heading">
+      <div class="panel-top"><p class="eyebrow">TOOLKIT</p><a class="back" href="#home">← Back <kbd>Esc</kbd></a></div>
+      <h2 id="skills-heading" tabindex="-1">Skills</h2>
+      <div class="details-grid">
+        <article class="case"><h3>Data platforms</h3><p>Python, SQL, Kafka, Spark, Hadoop, HBase, MongoDB, and PostgreSQL.</p></article>
+        <article class="case"><h3>Machine learning</h3><p>Scikit-learn, Keras, AraBERT, NLP, computer vision, and model evaluation.</p></article>
+        <article class="case"><h3>MLOps</h3><p>Docker, Jenkins, Prometheus, Grafana, Great Expectations, and Alibi Detect.</p></article>
+        <article class="case"><h3>Software &amp; IoT</h3><p>TypeScript, Spring Boot, Symfony, Supabase, Prisma, MicroPython, and Bluetooth Low Energy.</p></article>
+      </div>
+    </section>
+
+    <section class="dossier" data-view="projects" aria-labelledby="projects-heading">
+      <div class="panel-top"><p class="eyebrow">SELECTED WORK</p><a class="back" href="#home">← Back <kbd>Esc</kbd></a></div>
+      <h2 id="projects-heading" tabindex="-1">Projects</h2>
+      <div class="project-list">
+        <a href="#data"><span>01</span><strong>Data Engineering</strong><small>CompTek · MLOps pipeline</small><b aria-hidden="true">↗</b></a>
+        <a href="#ai"><span>02</span><strong>Applied AI</strong><small>Arabic sentiment analysis · VLM experiments</small><b aria-hidden="true">↗</b></a>
+        <a href="#systems"><span>03</span><strong>Backend &amp; IoT</strong><small>Customer360 AI · CircuitRun</small><b aria-hidden="true">↗</b></a>
+      </div>
+      <a class="action-link" href="https://github.com/ghouf?tab=repositories">All public repositories ↗</a>
+    </section>
+
+    <section class="dossier" data-view="data" aria-labelledby="data-heading">
+      <div class="panel-top"><p class="eyebrow">01 / PIPELINES</p><a class="back" href="#home">← Back <kbd>Esc</kbd></a></div>
+      <h2 id="data-heading" tabindex="-1">Data Engineering</h2>
+      <div class="details-grid">
+        <article class="case"><p class="eyebrow">EVENT STREAMING</p><h3>CompTek</h3><p>Built an asynchronous fraud-detection pipeline for peer-to-peer transactions. Kafka carried transaction events to a Hadoop and HBase workflow while Spring Boot handled the platform APIs.</p><p class="tags">KAFKA · HADOOP · HBASE · SPRING BOOT</p></article>
+        <article class="case"><p class="eyebrow">MODEL OPERATIONS</p><h3>MLOps pipeline</h3><p>Automated model validation and container deployment with Jenkins and Docker. Added data quality and drift checks, with metrics in Prometheus and Grafana.</p><p class="tags">JENKINS · DOCKER · GRAFANA</p><a class="action-link" href="https://github.com/ghouf/MLOps_pipeline_Monitoring_CICD">View repository ↗</a></article>
+      </div>
+    </section>
+
+    <section class="dossier" data-view="ai" aria-labelledby="ai-heading">
+      <div class="panel-top"><p class="eyebrow">02 / MODELS</p><a class="back" href="#home">← Back <kbd>Esc</kbd></a></div>
+      <h2 id="ai-heading" tabindex="-1">Applied AI</h2>
+      <div class="details-grid">
+        <article class="case"><p class="eyebrow">NATURAL LANGUAGE PROCESSING</p><h3>Arabic sentiment analysis</h3><p>Compared traditional classifiers with CNN, BiLSTM, and AraBERT approaches. Tuning yielded macro F1 scores of <strong>0.815</strong> on tweets and <strong>0.800</strong> on hotel reviews.</p><p class="tags">ARABERT · SCIKIT-LEARN · PYTHON</p><a class="action-link" href="https://github.com/ghouf/arabic-sentiment-analysis">View repository ↗</a></article>
+        <article class="case"><p class="eyebrow">VISION &amp; LANGUAGE</p><h3>VLM experiments</h3><p>A public collection of practical work exploring vision-language models.</p><p class="tags">VISION-LANGUAGE MODELS</p><a class="action-link" href="https://github.com/ghouf/VLM">View repository ↗</a></article>
+      </div>
+    </section>
+
+    <section class="dossier" data-view="systems" aria-labelledby="systems-heading">
+      <div class="panel-top"><p class="eyebrow">03 / SYSTEMS</p><a class="back" href="#home">← Back <kbd>Esc</kbd></a></div>
+      <h2 id="systems-heading" tabindex="-1">Backend &amp; IoT</h2>
+      <div class="details-grid">
+        <article class="case"><p class="eyebrow">COMMERCE SOFTWARE</p><h3>Customer360 AI</h3><p>A modular commerce workspace in development. The current foundation includes a desktop-style launcher, workspace settings, a shared contacts directory, and a permissions model for future modules.</p><p class="tags">NEXT.JS · TYPESCRIPT · SUPABASE</p></article>
+        <article class="case"><p class="eyebrow">CONNECTED DEVICES</p><h3>CircuitRun</h3><p>Built a connected pedometer with a Raspberry Pi Pico WH. Filtered motion sensor readings to detect steps and streamed telemetry over Bluetooth Low Energy.</p><p class="tags">MICROPYTHON · RASPBERRY PI PICO WH · BLE</p><a class="action-link" href="https://github.com/ghouf/Pedometer">View repository ↗</a></article>
+      </div>
+    </section>
+
+    <section class="dossier" data-view="contact" aria-labelledby="contact-heading">
+      <div class="panel-top"><p class="eyebrow">CONNECT</p><a class="back" href="#home">← Back <kbd>Esc</kbd></a></div>
+      <h2 id="contact-heading" tabindex="-1">Let’s talk</h2>
+      <p class="lede">I’m looking for a final-year internship starting in January 2027 in data engineering, applied AI, or backend development. I’d love to hear about what your team is building.</p>
+      <div class="contact-links">
+        <a class="primary-link" href="https://www.linkedin.com/in/ghoufrane-bendahmane/">Connect on LinkedIn ↗</a>
+        <a class="action-link" href="https://github.com/ghouf">Explore my GitHub ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="shell footer"><span>© 2026 Ghoufrane Bendahmane</span><a href="https://github.com/ghouf">GitHub ↗</a></footer>
+</body>
+</html>
