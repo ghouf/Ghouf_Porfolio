@@ -1,5 +1,5 @@
 const illustrations = {
-  data: { ink: '#c4a4ff', draw: drawPipeline },
+  data: { ink: '#bde28d', draw: drawPipeline },
   ai: { ink: '#efafff', draw: drawModel },
   systems: { ink: '#acaaff', draw: drawDevice }
 };

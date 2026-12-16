@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#130d20">
+  <meta name="theme-color" content="#090909">
   <meta name="description" content="Ghoufrane Bendahmane’s portfolio in data engineering, applied AI, backend development and IoT.">
   <title>Ghoufrane Bendahmane · Portfolio</title>
   <link rel="stylesheet" href="./styles.css">
-  <script type="module" src="./assets/app.js"></script>
+  <link rel="stylesheet" href="./assets/animations/motion.css">
+  <script type="module" src="./assets/scripts/app.js"></script>
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -20,59 +21,145 @@
         <a href="#projects">Projects</a>
         <a href="#contact">Contact</a>
       </nav>
+      <div class="audio-controls" hidden>
+        <button type="button" class="audio-button sound-toggle" aria-label="Portfolio sound" aria-pressed="false">
+          <svg viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges">
+            <path d="M1 6h3V5h1V4h1V3h2v10H6v-1H5v-1H4v-1H1z"/>
+            <path class="sound-waves" d="M10 6h1v4h-1zm2-2h1v2h-1zm1 2h1v4h-1zm-1 4h1v2h-1z"/>
+            <path class="sound-muted" d="M10 5h1v1h1v1h1V6h1V5h1v2h-1v2h1v2h-1v-1h-1V9h-1v1h-1v1h-1V9h1V7h-1z"/>
+          </svg>
+          <span class="audio-tooltip" aria-hidden="true">Turn sound on</span>
+        </button>
+        <button type="button" class="audio-button song-picker" aria-label="Song picker" aria-haspopup="dialog" aria-controls="song-picker">
+          <svg viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges">
+            <path d="M1 3h5v2H1zm0 4h5v2H1zm0 4h4v2H1zm8-8h6v2h-4v7h-1v2H7v-1H6v-2h1v-1h2z"/>
+          </svg>
+          <span class="audio-tooltip" aria-hidden="true">Song picker</span>
+        </button>
+      </div>
     </div>
   </header>
+  <audio id="portfolio-soundtrack" preload="none" loop muted>
+    <source src="./assets/sounds/soundtrack.mp3" type="audio/mpeg">
+  </audio>
+  <dialog id="song-picker" class="skill-dialog song-card" aria-labelledby="song-picker-title">
+    <span class="card-frame" aria-hidden="true"></span>
+    <div class="skill-dialog-inner">
+      <div class="song-header">
+        <h2 id="song-picker-title">Song picker</h2>
+        <form method="dialog">
+          <button class="dialog-close dialog-close-icon" aria-label="Close song picker">
+            <svg viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges">
+              <path d="M1 1h2v2H1zm2 2h2v2H3zm2 2h2v2H5zm2 2h2v2H7zm2 2h2v2H9zm0-8h2v2H9zM7 3h2v2H7zM3 7h2v2H3zM1 9h2v2H1z"/>
+            </svg>
+          </button>
+        </form>
+      </div>
+      <div class="song-feature" data-playing="false">
+        <span class="song-equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <div class="song-feature-copy">
+          <p class="song-playback-state">Selected track</p>
+          <p class="song-title-window" role="status"><span class="song-current" id="current-song">Wake Up, Get Up, Get Out There</span></p>
+          <div class="song-error" role="status" hidden>
+            <p>Could not play that track.</p>
+            <p>Restored the first track.</p>
+          </div>
+        </div>
+      </div>
+      <div class="song-tracks" role="group" aria-label="Available songs">
+        <button type="button" data-track="./assets/sounds/soundtrack.mp3" aria-pressed="true" autofocus><span class="song-track-shape" aria-hidden="true"></span>Wake Up, Get Up, Get Out There</button>
+        <button type="button" data-track="./assets/sounds/Beneath%20the%20Mask.mp3" aria-pressed="false"><span class="song-track-shape" aria-hidden="true"></span>Beneath the Mask</button>
+        <button type="button" data-track="./assets/sounds/Last%20Surprise.mp3" aria-pressed="false"><span class="song-track-shape" aria-hidden="true"></span>Last Surprise</button>
+        <button type="button" data-track="./assets/sounds/Life%20Will%20Change.mp3" aria-pressed="false"><span class="song-track-shape" aria-hidden="true"></span>Life Will Change</button>
+        <button type="button" data-track="./assets/sounds/Persona%203%20Reload%20-%20It%27s%20Going%20Down%20Now%20%28with%20Lyrics%29.mp3" aria-pressed="false"><span class="song-track-shape" aria-hidden="true"></span>It’s Going Down Now</button>
+      </div>
+    </div>
+  </dialog>
 
   <main class="shell" id="content" tabindex="-1">
-    <section class="home" data-view="home" aria-labelledby="home-heading">
+    <section class="home" id="home" tabindex="-1" aria-labelledby="home-heading">
       <div class="hero">
         <div>
-          <p class="eyebrow"><span></span> BIG DATA &amp; IoT · ENSAM CASABLANCA</p>
+          <p class="eyebrow"><span></span> DATA SCIENCE AND APPLIED AI</p>
           <h1 id="home-heading">Ghoufrane<br><em>Bendahmane</em></h1>
+          <p class="hero-tagline">
+            <span>Part-time artist, full-time creative</span>
+            <span>2nd job in data science</span>
+          </p>
+          <nav class="hero-socials" aria-label="Social profiles">
+            <a class="social-tile" href="https://www.linkedin.com/in/ghoufrane-bendahmane/">
+              <img src="./assets/images/social-linkedin.png" alt="LinkedIn" width="28" height="28">
+            </a>
+            <a class="social-tile" href="https://www.instagram.com/ghof_paints/">
+              <img src="./assets/images/social-instagram.png" alt="Instagram" width="28" height="28">
+            </a>
+            <a class="social-tile" href="https://github.com/ghouf">
+              <img src="./assets/images/social-github.png" alt="GitHub" width="28" height="28">
+            </a>
+            <a class="social-tile" href="https://penguz-can-fly.itch.io/">
+              <img src="./assets/images/social-itch.png" alt="itch.io" width="28" height="28">
+            </a>
+          </nav>
         </div>
         <div class="intro">
-          <p>I build data pipelines, train machine learning models, and develop the systems that put them to work.</p>
           <a href="#contact" class="availability"><span></span> Seeking a January 2027 PFE internship <b aria-hidden="true">↗</b></a>
+          <p class="availability exhibition-availability"><span aria-hidden="true"></span> Looking for exhibitions</p>
         </div>
       </div>
 
-      <div class="selector-heading">
-        <h2 id="focus-heading">Choose a focus</h2>
-        <span class="keyboard-help"><kbd>←</kbd> <kbd>→</kbd> Select <kbd>Enter</kbd> Open</span>
-      </div>
-      <div class="selector" aria-labelledby="focus-heading">
-        <a class="focus-card is-selected" href="#data">
-          <span class="card-frame" aria-hidden="true"></span>
-          <span class="card-index">01 <i></i> PIPELINES</span>
-          <canvas width="720" height="320" data-art="data" aria-hidden="true"></canvas>
-          <span class="card-copy"><strong>Data Engineering</strong><small>Streaming, data platforms &amp; MLOps</small></span>
-          <span class="card-action" aria-hidden="true">View projects <b>↗</b></span>
-        </a>
-        <a class="focus-card" href="#ai">
-          <span class="card-frame" aria-hidden="true"></span>
-          <span class="card-index">02 <i></i> MODELS</span>
-          <canvas width="720" height="320" data-art="ai" aria-hidden="true"></canvas>
-          <span class="card-copy"><strong>Applied AI</strong><small>Language, vision &amp; model evaluation</small></span>
-          <span class="card-action" aria-hidden="true">View projects <b>↗</b></span>
-        </a>
-        <a class="focus-card" href="#systems">
-          <span class="card-frame" aria-hidden="true"></span>
-          <span class="card-index">03 <i></i> SYSTEMS</span>
-          <canvas width="720" height="320" data-art="systems" aria-hidden="true"></canvas>
-          <span class="card-copy"><strong>Backend &amp; IoT</strong><small>Commerce software &amp; connected devices</small></span>
-          <span class="card-action" aria-hidden="true">View projects <b>↗</b></span>
-        </a>
-      </div>
+      <section class="focus-picker" aria-labelledby="focus-heading">
+        <h2 id="focus-heading">Pick your poison</h2>
+        <div class="selector" id="focus-cards">
+          <a class="focus-card is-selected" href="#data" aria-current="true">
+            <span class="card-frame" aria-hidden="true"></span>
+            <span class="card-index">01 <i></i> PIPELINES</span>
+            <canvas width="720" height="320" data-art="data" aria-hidden="true"></canvas>
+            <span class="card-copy"><strong>Data Engineering</strong><small>Streaming, data platforms &amp; MLOps</small></span>
+            <span class="card-action" aria-hidden="true">Select <b>↗</b></span>
+          </a>
+          <a class="focus-card is-next" href="#ai">
+            <span class="card-frame" aria-hidden="true"></span>
+            <span class="card-index">02 <i></i> MODELS</span>
+            <canvas width="720" height="320" data-art="ai" aria-hidden="true"></canvas>
+            <span class="card-copy"><strong>Applied AI</strong><small>Language, vision &amp; model evaluation</small></span>
+            <span class="card-action" aria-hidden="true">Select <b>↗</b></span>
+          </a>
+          <a class="focus-card is-hidden" href="#systems">
+            <span class="card-frame" aria-hidden="true"></span>
+            <span class="card-index">03 <i></i> SYSTEMS</span>
+            <canvas width="720" height="320" data-art="systems" aria-hidden="true"></canvas>
+            <span class="card-copy"><strong>Backend &amp; IoT</strong><small>Commerce software &amp; connected devices</small></span>
+            <span class="card-action" aria-hidden="true">Select <b>↗</b></span>
+          </a>
+          <a class="focus-card art-focus-card is-previous" href="#art">
+            <span class="card-frame" aria-hidden="true"></span>
+            <span class="card-index">04 <i></i> CREATIVE WORK</span>
+            <img class="card-artwork" src="./assets/images/selfPortrait.jpg" alt="" width="3323" height="3728">
+            <span class="card-copy"><strong>Art ??</strong><small>Traditional art &amp; oil on canvas</small></span>
+            <span class="card-action" aria-hidden="true">Select <b>↗</b></span>
+          </a>
+        </div>
+        <div class="focus-controls" hidden>
+          <button type="button" class="focus-arrow" data-direction="-1" aria-label="Previous focus" aria-controls="focus-cards">&#8592;</button>
+          <button type="button" class="focus-arrow" data-direction="1" aria-label="Next focus" aria-controls="focus-cards">&#8594;</button>
+        </div>
+        <p class="focus-status" role="status"></p>
+      </section>
     </section>
 
-    <section class="dossier" data-view="about" aria-labelledby="about-heading">
-      <div class="panel-top"><p class="eyebrow">PROFILE</p><a class="back" href="#home">← Back <kbd>Esc</kbd></a></div>
-      <h2 id="about-heading" tabindex="-1">About me</h2>
+    <section class="dossier" id="about" tabindex="-1" aria-labelledby="about-heading">
+      <h2 class="about-quote" id="about-heading">“I may be a developer, but I’m an <em>artist at heart.</em>”</h2>
       <div class="bio">
-        <p class="lede">I’m a master’s student in Big Data &amp; IoT at ENSAM Casablanca, with a background in data management, statistics, analytics, and software development. I’m interested in how data can improve decisions and user experiences, especially in media, games, and other interactive products.</p>
-        <p class="lede">My projects span real-time data pipelines, Arabic NLP, model deployment and monitoring, and connected devices. I enjoy working across that whole chain, from modeling a database or capturing sensor readings to testing how well a prediction holds up on new data.</p>
+        <p class="bio-intro">I’m Ghoufrane, a part-time artist and a Big Data &amp; AI student at Arts et Métiers in Casablanca.</p>
+        <p class="bio-intro">I love exploring and learning new things in both disciplines, especially where art and computer science cross.</p>
+        <p>I’ve always been intrigued by the solutions working software can offer.</p>
+        <p>Isn’t it magical?</p>
+        <p>I’m particularly inspired by how data can improve decision-making, enhance user experiences, and support digital creativity in areas like culture, media, and interactive technologies.</p>
+        <p>I’m excited by video games, art, fashion, culture, and technologies of all kinds, and I’m always looking for new experiences!</p>
+        <p>That’s led me to develop games, join clubs, attend events, and volunteer.</p>
       </div>
-      <nav class="profile-menu" aria-label="Explore my profile">
+      <h3 class="profile-heading" id="profile-menu-heading">Wanna know more?</h3>
+      <nav class="profile-menu" aria-labelledby="profile-menu-heading">
         <a class="profile-link" href="#experience"><strong>Professional experience</strong><small>Esports backend and hospital software</small><b aria-hidden="true">↗</b></a>
         <a class="profile-link" href="#clubs"><strong>Club activities</strong><small>Game development and student leadership</small><b aria-hidden="true">↗</b></a>
         <a class="profile-link" href="#hackathons"><strong>Hackathons</strong><small>Tarkiz, a classroom analytics prototype</small><b aria-hidden="true">↗</b></a>
@@ -80,38 +167,40 @@
       </nav>
     </section>
 
-    <section class="dossier profile-detail" data-view="experience" aria-labelledby="experience-heading">
-      <div class="panel-top"><p class="eyebrow">ABOUT / WORK</p><a class="back" href="#about">← About <kbd>Esc</kbd></a></div>
-      <h2 id="experience-heading" tabindex="-1">Professional experience</h2>
+    <section class="dossier profile-detail" id="experience" tabindex="-1" aria-labelledby="experience-heading">
+      <p class="eyebrow">ABOUT / WORK</p>
+      <h2 id="experience-heading">Professional experience</h2>
       <div class="timeline">
-        <article><p>From Jun 2026</p><div><h3>BACK2REVENGE</h3><p class="role">Backend &amp; data developer intern</p><p>I designed the PostgreSQL schema for users, teams, tournaments, academy enrollments, and orders with Prisma and Supabase. I implemented authentication, role-based access, and row-level security, and maintained migrations and API integrations for the esports platform.</p></div></article>
-        <article><p>Apr–Jun 2025</p><div><h3>CHU Mohammed VI Oujda</h3><p class="role">Full-stack web developer intern</p><p>I built an intern management application for HR staff, secretaries, and interns to track assignments and progress. I used Symfony and MySQL for the backend and Twig, Bootstrap, and JavaScript for the interface.</p></div></article>
+        <article id="back2revenge" tabindex="-1"><p>From Jun 2026</p><div><h3>BACK2REVENGE</h3><p class="role">Backend &amp; data developer intern</p><p>I designed the PostgreSQL schema for users, teams, tournaments, academy enrollments, and orders with Prisma and Supabase.</p><p>I implemented authentication, role-based access, and row-level security, and maintained migrations and API integrations for the esports platform.</p></div></article>
+        <article id="chu-intern-management" tabindex="-1"><p>Apr–Jun 2025</p><div><h3>CHU Mohammed VI Oujda</h3><p class="role">Full-stack web developer intern</p><p>I built an intern management application for HR staff, secretaries, and interns to track assignments and progress.</p><p>I used Symfony and MySQL for the backend and Twig, Bootstrap, and JavaScript for the interface.</p></div></article>
       </div>
     </section>
 
-    <section class="dossier profile-detail" data-view="clubs" aria-labelledby="clubs-heading">
-      <div class="panel-top"><p class="eyebrow">ABOUT / COMMUNITY</p><a class="back" href="#about">← About <kbd>Esc</kbd></a></div>
-      <h2 id="clubs-heading" tabindex="-1">Club activities</h2>
+    <section class="dossier profile-detail" id="clubs" tabindex="-1" aria-labelledby="clubs-heading">
+      <p class="eyebrow">ABOUT / COMMUNITY</p>
+      <h2 id="clubs-heading">Club activities</h2>
       <div class="timeline">
-        <article><p>Jan–Aug 2026</p><div><h3>Video Games Engineers</h3><p class="role">President</p><p>I coordinated workshops, events, and group projects for students interested in making games. In April 2026, our club hosted LEVEL UP at ENSAM Casablanca, a conference about Morocco’s game industry and the role of AI in games.</p></div></article>
+        <article><p>Jan–Aug 2026</p><div><h3>Video Games Engineers</h3><p class="role">President</p><p>I coordinated workshops, events, and group projects for students interested in making games.</p><p>In April 2026, our club hosted LEVEL UP at ENSAM Casablanca, a conference about Morocco’s game industry and the role of AI in games.</p></div></article>
         <article><p>2025–26</p><div><h3>Greenovators · JLM ENSAM Casablanca</h3><p class="role">Media &amp; communications lead</p><p>I created content and managed the project’s online presence to share its environmental innovation and sustainability work with the student community.</p></div></article>
       </div>
     </section>
 
-    <section class="dossier profile-detail" data-view="hackathons" aria-labelledby="hackathons-heading">
-      <div class="panel-top"><p class="eyebrow">ABOUT / BUILDS</p><a class="back" href="#about">← About <kbd>Esc</kbd></a></div>
-      <h2 id="hackathons-heading" tabindex="-1">Hackathons</h2>
+    <section class="dossier profile-detail" id="hackathons" tabindex="-1" aria-labelledby="hackathons-heading">
+      <p class="eyebrow">ABOUT / BUILDS</p>
+      <h2 id="hackathons-heading">Hackathons</h2>
       <article class="case">
         <p class="eyebrow">CODEX HACKATHON · DEC 2026</p>
         <h3>Tarkiz</h3>
-        <p>A team prototype for instructors to review a class session. The project explored combining slide transitions, attendance check-ins, and aggregate classroom signals in a single dashboard. It also generated multiple-choice quizzes from lecture PDFs and presentations to help instructors see which topics students needed to revisit.</p>
+        <p>A team prototype for instructors to review a class session.</p>
+        <p>The project explored combining slide transitions, attendance check-ins, and aggregate classroom signals in a single dashboard.</p>
+        <p>It also generated multiple-choice quizzes from lecture PDFs and presentations to help instructors see which topics students needed to revisit.</p>
         <a class="action-link" href="https://github.com/ghouf/Tarkizz">View the team prototype ↗</a>
       </article>
     </section>
 
-    <section class="dossier profile-detail" data-view="certifications" aria-labelledby="certifications-heading">
-      <div class="panel-top"><p class="eyebrow">ABOUT / LEARNING</p><a class="back" href="#about">← About <kbd>Esc</kbd></a></div>
-      <h2 id="certifications-heading" tabindex="-1">Certifications</h2>
+    <section class="dossier profile-detail" id="certifications" tabindex="-1" aria-labelledby="certifications-heading">
+      <p class="eyebrow">ABOUT / LEARNING</p>
+      <h2 id="certifications-heading">Certifications</h2>
       <div class="credential-grid">
         <article class="case"><p class="eyebrow">DATACAMP · MAR 2026</p><h3>Advanced Deep Learning with Keras</h3><p>Building models with the Keras functional API, including networks with multiple inputs and outputs.</p></article>
         <article class="case"><p class="eyebrow">DATACAMP · MAR 2026</p><h3>Image Modeling with Keras</h3><p>Training and evaluating convolutional neural networks for image modeling.</p></article>
@@ -124,49 +213,53 @@
       <a class="action-link profile-source" href="https://www.linkedin.com/in/ghoufrane-bendahmane/">View profile on LinkedIn ↗</a>
     </section>
 
-    <section class="dossier" data-view="skills" aria-labelledby="skills-heading">
-      <div class="panel-top"><p class="eyebrow">TOOLKIT</p><a class="back" href="#home">← Back <kbd>Esc</kbd></a></div>
-      <h2 id="skills-heading" tabindex="-1">Skills</h2>
-      <p class="lede">An experience scale based on project and coursework examples. 3/5 means hands-on use, and 4/5 means repeated use across projects or work.</p>
+    <section class="dossier" id="skills" tabindex="-1" aria-labelledby="skills-heading">
+      <p class="eyebrow">TOOLKIT</p>
+      <h2 id="skills-heading">Skills</h2>
+      <div class="lede">
+        <p>An experience scale based on project and coursework examples.</p>
+        <p>3/5 means hands-on use, and 4/5 means repeated use across projects or work.</p>
+        <p>Select a skill to see project examples.</p>
+      </div>
       <div class="details-grid skill-grid">
         <article class="case skill-group">
           <h3>Data platforms</h3>
           <ul>
-            <li><span>Python &amp; SQL</span><b>4 / 5</b><meter min="0" max="5" value="4" aria-label="Python and SQL experience">4 out of 5</meter></li>
-            <li><span>PostgreSQL &amp; data modeling</span><b>4 / 5</b><meter min="0" max="5" value="4" aria-label="PostgreSQL and data modeling experience">4 out of 5</meter></li>
-            <li><span>Kafka, Spark &amp; Hadoop</span><b>3 / 5</b><meter min="0" max="5" value="3" aria-label="Kafka, Spark and Hadoop experience">3 out of 5</meter></li>
+            <li><button type="button" class="skill-button" aria-haspopup="dialog" aria-controls="skill-projects" data-projects="arabic-sentiment back2revenge"><span>Python &amp; SQL</span><b>4 / 5</b><meter min="0" max="5" value="4" aria-hidden="true">4 out of 5</meter></button></li>
+            <li><button type="button" class="skill-button" aria-haspopup="dialog" aria-controls="skill-projects" data-projects="back2revenge"><span>PostgreSQL &amp; data modeling</span><b>4 / 5</b><meter min="0" max="5" value="4" aria-hidden="true">4 out of 5</meter></button></li>
+            <li><button type="button" class="skill-button" aria-haspopup="dialog" aria-controls="skill-projects" data-projects="comptek"><span>Kafka, Spark &amp; Hadoop</span><b>3 / 5</b><meter min="0" max="5" value="3" aria-hidden="true">3 out of 5</meter></button></li>
           </ul>
         </article>
         <article class="case skill-group">
           <h3>Machine learning</h3>
           <ul>
-            <li><span>NLP &amp; model evaluation</span><b>4 / 5</b><meter min="0" max="5" value="4" aria-label="NLP and model evaluation experience">4 out of 5</meter></li>
-            <li><span>Scikit-learn &amp; Keras</span><b>4 / 5</b><meter min="0" max="5" value="4" aria-label="Scikit-learn and Keras experience">4 out of 5</meter></li>
-            <li><span>Computer vision &amp; VLMs</span><b>3 / 5</b><meter min="0" max="5" value="3" aria-label="Computer vision and VLM experience">3 out of 5</meter></li>
+            <li><button type="button" class="skill-button" aria-haspopup="dialog" aria-controls="skill-projects" data-projects="arabic-sentiment"><span>NLP &amp; model evaluation</span><b>4 / 5</b><meter min="0" max="5" value="4" aria-hidden="true">4 out of 5</meter></button></li>
+            <li><button type="button" class="skill-button" aria-haspopup="dialog" aria-controls="skill-projects" data-projects="arabic-sentiment"><span>Scikit-learn &amp; Keras</span><b>4 / 5</b><meter min="0" max="5" value="4" aria-hidden="true">4 out of 5</meter></button></li>
+            <li><button type="button" class="skill-button" aria-haspopup="dialog" aria-controls="skill-projects" data-projects="vlm-experiments"><span>Computer vision &amp; VLMs</span><b>3 / 5</b><meter min="0" max="5" value="3" aria-hidden="true">3 out of 5</meter></button></li>
           </ul>
         </article>
         <article class="case skill-group">
           <h3>MLOps</h3>
           <ul>
-            <li><span>Docker &amp; Jenkins CI/CD</span><b>3 / 5</b><meter min="0" max="5" value="3" aria-label="Docker and Jenkins experience">3 out of 5</meter></li>
-            <li><span>Prometheus &amp; Grafana</span><b>3 / 5</b><meter min="0" max="5" value="3" aria-label="Prometheus and Grafana experience">3 out of 5</meter></li>
-            <li><span>Data quality &amp; drift detection</span><b>3 / 5</b><meter min="0" max="5" value="3" aria-label="Data quality and drift detection experience">3 out of 5</meter></li>
+            <li><button type="button" class="skill-button" aria-haspopup="dialog" aria-controls="skill-projects" data-projects="mlops-pipeline"><span>Docker &amp; Jenkins CI/CD</span><b>3 / 5</b><meter min="0" max="5" value="3" aria-hidden="true">3 out of 5</meter></button></li>
+            <li><button type="button" class="skill-button" aria-haspopup="dialog" aria-controls="skill-projects" data-projects="mlops-pipeline"><span>Prometheus &amp; Grafana</span><b>3 / 5</b><meter min="0" max="5" value="3" aria-hidden="true">3 out of 5</meter></button></li>
+            <li><button type="button" class="skill-button" aria-haspopup="dialog" aria-controls="skill-projects" data-projects="mlops-pipeline"><span>Data quality &amp; drift detection</span><b>3 / 5</b><meter min="0" max="5" value="3" aria-hidden="true">3 out of 5</meter></button></li>
           </ul>
         </article>
         <article class="case skill-group">
           <h3>Software &amp; IoT</h3>
           <ul>
-            <li><span>Supabase &amp; Prisma</span><b>4 / 5</b><meter min="0" max="5" value="4" aria-label="Supabase and Prisma experience">4 out of 5</meter></li>
-            <li><span>REST APIs &amp; backend frameworks</span><b>4 / 5</b><meter min="0" max="5" value="4" aria-label="REST API and backend framework experience">4 out of 5</meter></li>
-            <li><span>MicroPython, sensors &amp; BLE</span><b>3 / 5</b><meter min="0" max="5" value="3" aria-label="MicroPython, sensors and BLE experience">3 out of 5</meter></li>
+            <li><button type="button" class="skill-button" aria-haspopup="dialog" aria-controls="skill-projects" data-projects="back2revenge customer360"><span>Supabase &amp; Prisma</span><b>4 / 5</b><meter min="0" max="5" value="4" aria-hidden="true">4 out of 5</meter></button></li>
+            <li><button type="button" class="skill-button" aria-haspopup="dialog" aria-controls="skill-projects" data-projects="comptek back2revenge chu-intern-management"><span>REST APIs &amp; backend frameworks</span><b>4 / 5</b><meter min="0" max="5" value="4" aria-hidden="true">4 out of 5</meter></button></li>
+            <li><button type="button" class="skill-button" aria-haspopup="dialog" aria-controls="skill-projects" data-projects="circuitrun"><span>MicroPython, sensors &amp; BLE</span><b>3 / 5</b><meter min="0" max="5" value="3" aria-hidden="true">3 out of 5</meter></button></li>
           </ul>
         </article>
       </div>
     </section>
 
-    <section class="dossier" data-view="projects" aria-labelledby="projects-heading">
-      <div class="panel-top"><p class="eyebrow">SELECTED WORK</p><a class="back" href="#home">← Back <kbd>Esc</kbd></a></div>
-      <h2 id="projects-heading" tabindex="-1">Projects</h2>
+    <section class="dossier" id="projects" tabindex="-1" aria-labelledby="projects-heading">
+      <p class="eyebrow">SELECTED WORK</p>
+      <h2 id="projects-heading">Projects</h2>
       <div class="project-list">
         <a href="#data"><span>01</span><strong>Data Engineering</strong><small>CompTek · MLOps pipeline</small><b aria-hidden="true">↗</b></a>
         <a href="#ai"><span>02</span><strong>Applied AI</strong><small>Arabic sentiment analysis · VLM experiments</small><b aria-hidden="true">↗</b></a>
@@ -175,43 +268,74 @@
       <a class="action-link" href="https://github.com/ghouf?tab=repositories">All public repositories ↗</a>
     </section>
 
-    <section class="dossier" data-view="data" aria-labelledby="data-heading">
-      <div class="panel-top"><p class="eyebrow">01 / PIPELINES</p><a class="back" href="#home">← Back <kbd>Esc</kbd></a></div>
-      <h2 id="data-heading" tabindex="-1">Data Engineering</h2>
+    <section class="dossier" id="data" tabindex="-1" aria-labelledby="data-heading">
+      <p class="eyebrow">01 / PIPELINES</p>
+      <h2 id="data-heading">Data Engineering</h2>
       <div class="details-grid">
-        <article class="case"><p class="eyebrow">EVENT STREAMING</p><h3>CompTek</h3><p>Built an asynchronous fraud-detection pipeline for peer-to-peer transactions. Kafka carried transaction events to a Hadoop and HBase workflow while Spring Boot handled the platform APIs.</p><p class="tags">KAFKA · HADOOP · HBASE · SPRING BOOT</p></article>
-        <article class="case"><p class="eyebrow">MODEL OPERATIONS</p><h3>MLOps pipeline</h3><p>Automated model validation and container deployment with Jenkins and Docker. Added data quality and drift checks, with metrics in Prometheus and Grafana.</p><p class="tags">JENKINS · DOCKER · GRAFANA</p><a class="action-link" href="https://github.com/ghouf/MLOps_pipeline_Monitoring_CICD">View repository ↗</a></article>
+        <article class="case" id="comptek" tabindex="-1"><p class="eyebrow">EVENT STREAMING</p><h3>CompTek</h3><p>Built an asynchronous fraud-detection pipeline for peer-to-peer transactions.</p><p>Kafka carried transaction events to a Hadoop and HBase workflow while Spring Boot handled the platform APIs.</p><p class="tags">KAFKA · HADOOP · HBASE · SPRING BOOT</p></article>
+        <article class="case" id="mlops-pipeline" tabindex="-1"><p class="eyebrow">MODEL OPERATIONS</p><h3>MLOps pipeline</h3><p>Automated model validation and container deployment with Jenkins and Docker.</p><p>Added data quality and drift checks, with metrics in Prometheus and Grafana.</p><p class="tags">JENKINS · DOCKER · GRAFANA</p><a class="action-link" href="https://github.com/ghouf/MLOps_pipeline_Monitoring_CICD">View repository ↗</a></article>
       </div>
     </section>
 
-    <section class="dossier" data-view="ai" aria-labelledby="ai-heading">
-      <div class="panel-top"><p class="eyebrow">02 / MODELS</p><a class="back" href="#home">← Back <kbd>Esc</kbd></a></div>
-      <h2 id="ai-heading" tabindex="-1">Applied AI</h2>
+    <section class="dossier" id="ai" tabindex="-1" aria-labelledby="ai-heading">
+      <p class="eyebrow">02 / MODELS</p>
+      <h2 id="ai-heading">Applied AI</h2>
       <div class="details-grid">
-        <article class="case"><p class="eyebrow">NATURAL LANGUAGE PROCESSING</p><h3>Arabic sentiment analysis</h3><p>Compared traditional classifiers with CNN, BiLSTM, and AraBERT approaches. Tuning yielded macro F1 scores of <strong>0.815</strong> on tweets and <strong>0.800</strong> on hotel reviews.</p><p class="tags">ARABERT · SCIKIT-LEARN · PYTHON</p><a class="action-link" href="https://github.com/ghouf/arabic-sentiment-analysis">View repository ↗</a></article>
-        <article class="case"><p class="eyebrow">VISION &amp; LANGUAGE</p><h3>VLM experiments</h3><p>A public collection of practical work exploring vision-language models.</p><p class="tags">VISION-LANGUAGE MODELS</p><a class="action-link" href="https://github.com/ghouf/VLM">View repository ↗</a></article>
+        <article class="case" id="arabic-sentiment" tabindex="-1"><p class="eyebrow">NATURAL LANGUAGE PROCESSING</p><h3>Arabic sentiment analysis</h3><p>Compared traditional classifiers with CNN, BiLSTM, and AraBERT approaches.</p><p>Tuning yielded macro F1 scores of <strong>0.815</strong> on tweets and <strong>0.800</strong> on hotel reviews.</p><p class="tags">ARABERT · SCIKIT-LEARN · PYTHON</p><a class="action-link" href="https://github.com/ghouf/arabic-sentiment-analysis">View repository ↗</a></article>
+        <article class="case" id="vlm-experiments" tabindex="-1"><p class="eyebrow">VISION &amp; LANGUAGE</p><h3>VLM experiments</h3><p>A public collection of practical work exploring vision-language models.</p><p class="tags">VISION-LANGUAGE MODELS</p><a class="action-link" href="https://github.com/ghouf/VLM">View repository ↗</a></article>
       </div>
     </section>
 
-    <section class="dossier" data-view="systems" aria-labelledby="systems-heading">
-      <div class="panel-top"><p class="eyebrow">03 / SYSTEMS</p><a class="back" href="#home">← Back <kbd>Esc</kbd></a></div>
-      <h2 id="systems-heading" tabindex="-1">Backend &amp; IoT</h2>
+    <section class="dossier" id="systems" tabindex="-1" aria-labelledby="systems-heading">
+      <p class="eyebrow">03 / SYSTEMS</p>
+      <h2 id="systems-heading">Backend &amp; IoT</h2>
       <div class="details-grid">
-        <article class="case"><p class="eyebrow">COMMERCE SOFTWARE</p><h3>Customer360 AI</h3><p>A modular commerce workspace in development. The current foundation includes a desktop-style launcher, workspace settings, a shared contacts directory, and a permissions model for future modules.</p><p class="tags">NEXT.JS · TYPESCRIPT · SUPABASE</p></article>
-        <article class="case"><p class="eyebrow">CONNECTED DEVICES</p><h3>CircuitRun</h3><p>Built a connected pedometer with a Raspberry Pi Pico WH. Filtered motion sensor readings to detect steps and streamed telemetry over Bluetooth Low Energy.</p><p class="tags">MICROPYTHON · RASPBERRY PI PICO WH · BLE</p><a class="action-link" href="https://github.com/ghouf/Pedometer">View repository ↗</a></article>
+        <article class="case" id="customer360" tabindex="-1"><p class="eyebrow">COMMERCE SOFTWARE</p><h3>Customer360 AI</h3><p>A modular commerce workspace in development.</p><p>The current foundation includes a desktop-style launcher, workspace settings, a shared contacts directory, and a permissions model for future modules.</p><p class="tags">NEXT.JS · TYPESCRIPT · SUPABASE</p></article>
+        <article class="case" id="circuitrun" tabindex="-1"><p class="eyebrow">CONNECTED DEVICES</p><h3>CircuitRun</h3><p>Built a connected pedometer with a Raspberry Pi Pico WH.</p><p>Filtered motion sensor readings to detect steps and streamed telemetry over Bluetooth Low Energy.</p><p class="tags">MICROPYTHON · RASPBERRY PI PICO WH · BLE</p><a class="action-link" href="https://github.com/ghouf/Pedometer">View repository ↗</a></article>
       </div>
     </section>
 
-    <section class="dossier" data-view="contact" aria-labelledby="contact-heading">
-      <div class="panel-top"><p class="eyebrow">CONNECT</p><a class="back" href="#home">← Back <kbd>Esc</kbd></a></div>
-      <h2 id="contact-heading" tabindex="-1">Let’s talk</h2>
-      <p class="lede">I’m looking for a final-year internship starting in January 2027 in data engineering, applied AI, or backend development. I’d love to hear about what your team is building.</p>
+    <section class="dossier art-section" id="art" tabindex="-1" aria-labelledby="art-heading">
+      <p class="eyebrow">04 / CREATIVE WORK</p>
+      <h2 id="art-heading">Art</h2>
+      <div class="details-grid">
+        <article class="case">
+          <h3>Self-portrait</h3>
+          <img class="art-preview" src="./assets/images/selfPortrait.jpg" alt="Self-portrait in red tones" width="3323" height="3728" loading="lazy">
+        </article>
+        <article class="case">
+          <h3>Pixel cursors</h3>
+          <div class="art-preview cursor-preview">
+            <img src="./assets/images/cursor-green.png" width="64" height="64" alt="Green pixel arrow cursor">
+            <img src="./assets/images/cursor-green-pointer.png" width="64" height="64" alt="Green pixel hand cursor">
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="dossier" id="contact" tabindex="-1" aria-labelledby="contact-heading">
+      <p class="eyebrow">CONNECT</p>
+      <h2 id="contact-heading">Let’s talk</h2>
+      <div class="lede">
+        <p>I’m looking for a final-year internship starting in January 2027 in data engineering, applied AI, or backend development.</p>
+        <p>I’d love to hear about what your team is building.</p>
+      </div>
       <div class="contact-links">
         <a class="primary-link" href="https://www.linkedin.com/in/ghoufrane-bendahmane/">Connect on LinkedIn ↗</a>
         <a class="action-link" href="https://github.com/ghouf">Explore my GitHub ↗</a>
       </div>
     </section>
   </main>
+
+  <dialog id="skill-projects" class="skill-dialog" aria-labelledby="skill-projects-title">
+    <div class="skill-dialog-inner">
+      <form method="dialog">
+        <button class="dialog-close" autofocus>Close</button>
+      </form>
+      <h2 id="skill-projects-title"></h2>
+      <ul id="skill-projects-list" class="skill-project-list"></ul>
+    </div>
+  </dialog>
 
   <footer class="shell footer"><span>© 2026 Ghoufrane Bendahmane</span><a href="https://github.com/ghouf">GitHub ↗</a></footer>
 </body>
