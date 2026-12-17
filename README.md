@@ -4,9 +4,9 @@ An interactive portfolio for Ghoufrane Bendahmane, built with HTML, CSS, JavaScr
 
 ## Run locally
 
-Run `python -m http.server 8765` from this folder, then open [the local portfolio](http://localhost:8765/). Native JavaScript modules require HTTP.
+Open `index.html` directly, or run `python -m http.server 8765` from this folder and open [the local portfolio](http://localhost:8765/).
 
-Scroll to browse the portfolio, or use the navigation bar to jump to a section. When a focus card has keyboard focus, use the left and right arrows to move between cards and press Enter to jump to its projects.
+Use the arrows or click a side card to change the selection. Choose Select to open the matching section. With Select focused, use the left and right arrow keys to switch cards and press Enter to follow the link.
 
 ## Edit and publish
 

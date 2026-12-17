@@ -13,7 +13,7 @@ Give recruiters a quick introduction to Ghoufrane Bendahmane and an interactive 
 
 ## Stack
 
-Use semantic HTML, CSS and native JavaScript modules. CSS animates the two button outlines, route transitions, and skill meters. JavaScript handles navigation. The static site has no server, build step, third-party requests, or package installation and can be served from GitHub Pages.
+Use semantic HTML, CSS and deferred JavaScript so the portfolio also works when opened directly from disk. CSS animates the two button outlines, route transitions, and skill meters. JavaScript handles navigation. The static site has no server, build step, third-party requests, or package installation and can be served from GitHub Pages.
 
 ## Content and sources
 

@@ -6,15 +6,20 @@
   transition:transform .23s cubic-bezier(.2,.8,.25,1),opacity .2s;
 }
 .social-tile{transition:border-color .2s,background-color .2s}
+.social-tile img{transition:transform .18s ease-out}
+.social-tile:is(:hover,:focus-visible) img{transform:scale(1.22)}
 .focus-picker,.song-card{--slide-ease:cubic-bezier(.3,.72,.22,1);--slide-duration:.76s}
 .focus-card{
-  transition:transform var(--slide-duration) var(--slide-ease),opacity .52s,border-color .48s,box-shadow .64s;
+  transition:transform var(--slide-duration) var(--slide-ease),opacity .52s;
+}
+.card-face{
+  transition:transform .48s ease-out,border-color .48s,box-shadow .64s;
 }
 .focus-card.is-hidden{transition:none}
 .card-frame{transition:transform .23s,opacity .23s}
 .focus-card canvas{transition:transform var(--slide-duration) var(--slide-ease)}
-.card-action{transition:opacity .26s,background-color .4s,color .4s}
-.is-selected .card-action{transition-delay:.19s}
+.card-action{transition:opacity .26s,background-color .18s,color .18s,box-shadow .18s,transform .12s}
+.is-selected .card-action{transition-delay:.19s,0s,0s,0s,0s}
 .focus-arrow{transition:transform .18s,box-shadow .18s,background-color .18s,color .18s}
 .song-tracks button{transition:color .23s}
 .song-track-shape{
@@ -33,6 +38,25 @@
 
 /* Picker effects, section reveals, and skill meters */
 @media(prefers-reduced-motion:no-preference){
+  /* Tilt the face inside a stationary hit area, separate from the carousel slide. */
+  @media(any-hover:hover){
+    .selector:not(.is-switching) .focus-card:hover .card-face{
+      transform:translateZ(-32px) rotateX(var(--tilt-x,7deg)) rotateY(var(--tilt-y,-9deg));
+      transition-duration:.1s,.48s,.64s;
+    }
+  }
+  .is-switching .card-face{transition:border-color .48s,box-shadow .64s}
+  .social-tile:is(:hover,:focus-visible) img{animation:social-icon-shake .3s ease-out}
+  .is-revealed .magic-line > :is(span,em){animation:word-twinkle 3.4s ease-in-out infinite}
+  .is-revealed .magic-line > span:nth-child(2){animation-delay:.26s}
+  .is-revealed .magic-line > :last-child{animation-delay:.52s}
+  .is-revealed .magic-line > :is(span,em) > span{
+    display:inline-block;
+    animation:letter-wave 1.7s ease-in-out calc(var(--letter-index) * .11s - 1.7s) infinite;
+  }
+  .is-revealed .sparkles::before,
+  .is-revealed .sparkles::after{animation:pixel-twinkle 1.7s ease-in-out infinite}
+  .is-revealed .sparkles::after{animation-delay:-.85s}
   :is(.focus-picker,.song-card)[data-direction]{--sweep-start:100%;--sweep-end:0%;--sweep-angle:108deg}
   .focus-picker[data-direction="right"],.song-card[data-direction="down"]{--sweep-start:0%;--sweep-end:100%;--sweep-angle:72deg}
   .focus-picker[data-direction] .focus-card.is-selected,
@@ -98,6 +122,24 @@
   .skill-group .is-revealed meter{
     animation:meter-fill .62s var(--meter-delay,.1s) cubic-bezier(.2,.75,.3,1) both;
   }
+}
+@keyframes letter-wave{
+  0%,100%{transform:translateY(var(--wave-low,.09em))}
+  50%{transform:translateY(var(--wave-high,-.13em))}
+}
+@keyframes word-twinkle{
+  0%,32%,100%{color:var(--word-color,var(--lavender));text-shadow:var(--magic-shadow),0 0 0 transparent}
+  16%{color:#fff;text-shadow:var(--magic-shadow),0 0 min(.42em,16px) var(--word-glow,var(--lilac))}
+}
+@keyframes pixel-twinkle{
+  0%,100%{opacity:.35;transform:scale(.58)}
+  50%{opacity:1;transform:scale(1.12)}
+}
+@keyframes social-icon-shake{
+  0%,100%{translate:0}
+  25%{translate:-2px 1px}
+  50%{translate:2px -1px}
+  75%{translate:-1px 0}
 }
 @keyframes focus-land{
   0%,58%,100%{translate:0;scale:1}
