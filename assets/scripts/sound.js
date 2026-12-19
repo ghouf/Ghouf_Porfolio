@@ -19,6 +19,8 @@
   const switchDuration = .11;
 
   let soundEnabled = false;
+  let retried = false;
+  let playRequest = 0;
   let activeTrack = defaultTrack;
   let highlightedChoice;
   let audio;
@@ -56,18 +58,18 @@
     playbackState.textContent = isPlaying ? 'Now playing' : 'Selected track';
   }
 
-  function selectSong(track) {
+  function selectSong(track, play = true) {
     clearHighlight();
-    if (track === activeTrack) return;
-    setSongPlaying(false);
     songError.hidden = true;
-
-    activeTrack.setAttribute('aria-pressed', 'false');
-    activeTrack = track;
-    activeTrack.setAttribute('aria-pressed', 'true');
-    currentSong.textContent = track.textContent.trim();
-    soundtrack.src = track.dataset.track;
-    if (soundEnabled) void soundtrack.play().catch(() => {});
+    if (track !== activeTrack || soundtrack.error) {
+      setSongPlaying(false);
+      activeTrack.setAttribute('aria-pressed', 'false');
+      activeTrack = track;
+      activeTrack.setAttribute('aria-pressed', 'true');
+      currentSong.textContent = track.textContent.trim();
+      soundtrack.src = track.dataset.track;
+    }
+    if (play) setSound(true);
   }
 
   function clearHighlight() {
@@ -129,29 +131,68 @@
   for (const track of songChoices) {
     track.addEventListener('click', () => selectSong(track));
   }
-  soundtrack.addEventListener('playing', () => setSongPlaying(true));
-  for (const event of ['pause', 'waiting', 'ended', 'emptied']) {
+  soundtrack.addEventListener('playing', () => {
+    if (!soundtrack.paused) setSongPlaying(true);
+  });
+  soundtrack.addEventListener('pause', () => {
+    // Ignore pause events queued by a track change or a rapid resume.
+    if (!soundtrack.paused) return;
+    setSongPlaying(false);
+    if (soundEnabled && !soundtrack.error) setSound(false);
+  });
+  for (const event of ['waiting', 'ended', 'emptied']) {
     soundtrack.addEventListener(event, () => setSongPlaying(false));
   }
   soundtrack.addEventListener('error', () => {
+    if (!soundtrack.error || !soundEnabled) return;
     setSongPlaying(false);
-    if (activeTrack === defaultTrack) return;
-    selectSong(defaultTrack);
+    if (!retried && soundtrack.error.code !== MediaError.MEDIA_ERR_DECODE) {
+      retried = true;
+      startPlayback();
+      return;
+    }
+    if (activeTrack === defaultTrack) {
+      showPlaybackError();
+      return;
+    }
+    selectSong(defaultTrack, soundEnabled);
+    songError.lastElementChild.hidden = false;
     songError.hidden = false;
   });
 
-  toggle.addEventListener('click', () => {
-    soundEnabled = !soundEnabled;
+  function showPlaybackError() {
+    setSound(false);
+    songError.lastElementChild.hidden = true;
+    songError.hidden = false;
+  }
+
+  function startPlayback() {
+    const request = ++playRequest;
+    // A failed media resource must be reloaded before play() can recover.
+    if (soundtrack.error) soundtrack.load();
+    soundtrack.play().catch(() => {
+      if (request === playRequest && soundEnabled && !soundtrack.error) showPlaybackError();
+    });
+  }
+
+  function setSound(enabled) {
+    soundEnabled = enabled;
     toggle.setAttribute('aria-pressed', String(soundEnabled));
     soundTooltip.textContent = soundEnabled ? 'Turn sound off' : 'Turn sound on';
 
-    if (soundEnabled && AudioContext) enableMenuAudio();
-    if (menuOutput) menuOutput.gain.value = soundEnabled ? 1 : 0;
-
     soundtrack.muted = !soundEnabled;
-    if (soundEnabled) void soundtrack.play().catch(() => {});
-    else soundtrack.pause();
-  });
+    if (soundEnabled) {
+      songError.hidden = true;
+      retried = false;
+      startPlayback();
+      if (AudioContext) enableMenuAudio();
+    } else {
+      soundtrack.pause();
+    }
+    if (menuOutput) menuOutput.gain.value = soundEnabled ? 1 : 0;
+  }
+
+  toggle.addEventListener('click', () => setSound(!soundEnabled));
 
   function playMenuSwitch() {
     if (!soundEnabled || audio?.state !== 'running') return;

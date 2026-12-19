@@ -30,7 +30,7 @@ Put new social icons and cursor images in the same folder. Edit social icon path
 
 ## Add or replace music
 
-The portfolio opens with sound off. Use the top-bar music icon to choose a theme track from the Song picker, then turn sound on to hear it loop. The sound toggle also controls the menu sound effect.
+The portfolio opens with sound off. Choosing a track in the Song picker starts looping it immediately. The sound toggle pauses or resumes the music and controls the menu sound effect.
 
 To add a track, save it in `assets/sounds/` and copy one of the `data-track` buttons in the Song picker dialog in `index.html`. Update the file path and button label. The default track is `assets/sounds/soundtrack.mp3`. The picker also lets visitors choose a local audio file for their current visit. Adjust playback volume or the menu sound effect in `assets/scripts/sound.js`.
 

@@ -183,6 +183,34 @@
   to{clip-path:inset(0)}
 }
 
+.cursor-bouncing body,.cursor-bouncing body *{cursor:none!important}
+.cursor-burst{position:fixed;z-index:20;pointer-events:none}
+.cursor-burst span{
+  position:absolute;left:calc(-1 * var(--cursor-x));top:-2px;width:32px;height:32px;
+  image-rendering:pixelated;transform-origin:var(--cursor-x) 2px;
+  animation:cursor-bounce 630ms ease-in-out;
+}
+@keyframes cursor-bounce{
+  35%{transform:scale(.55) rotate(-5deg)}
+  65%{transform:scale(1.07) rotate(3deg)}
+}
+.cursor-burst::before,.cursor-burst::after{
+  content:"";position:absolute;left:-7px;top:-7px;width:14px;height:14px;
+  background:var(--accent);--dx:-28px;--dy:-32px;
+  clip-path:polygon(43% 0,57% 0,57% 29%,71% 29%,71% 43%,100% 43%,100% 57%,71% 57%,71% 71%,57% 71%,57% 100%,43% 100%,43% 71%,29% 71%,29% 57%,0 57%,0 43%,29% 43%,29% 29%,43% 29%);
+  animation:cursor-twinkle 675ms 112ms ease-out both;
+}
+.cursor-burst::after{
+  background:var(--lilac);--dx:34px;--dy:-22px;animation-delay:172ms;
+}
+@keyframes cursor-twinkle{
+  from{translate:0 0;scale:0;opacity:0}
+  28%{scale:1.15;opacity:1}
+  52%{scale:.55;opacity:.65}
+  72%{scale:.9;opacity:1}
+  to{translate:var(--dx) var(--dy);scale:0;opacity:0}
+}
+
 @media(prefers-reduced-motion:reduce){
   :root{scroll-behavior:auto}
   .song-current{width:auto;white-space:normal;overflow-wrap:anywhere}

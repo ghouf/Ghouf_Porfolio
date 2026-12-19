@@ -6,6 +6,56 @@
   const navSections = navLinks.map(link => document.querySelector(link.hash));
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
+  // Swap in a sprite just for the bounce. Moving restores the native cursor.
+  document.addEventListener('pointerdown', event => {
+    if (event.pointerType !== 'mouse' || event.button !== 0 || reducedMotion.matches) return;
+    const style = getComputedStyle(event.target);
+    if (!style.getPropertyValue('--cursor-image')) return;
+
+    const burst = document.createElement('div');
+    burst.className = 'cursor-burst';
+    burst.setAttribute('aria-hidden', 'true');
+    const dialog = event.target.closest('dialog');
+    // Animated dialogs establish their own coordinate system for positioned children.
+    let x = event.clientX, y = event.clientY;
+    if (dialog) {
+      const rect = dialog.getBoundingClientRect();
+      burst.style.position = 'absolute';
+      x = (x - rect.left) * dialog.offsetWidth / rect.width - dialog.clientLeft + dialog.scrollLeft;
+      y = (y - rect.top) * dialog.offsetHeight / rect.height - dialog.clientTop + dialog.scrollTop;
+    }
+    burst.style.left = x + 'px';
+    burst.style.top = y + 'px';
+    const sprite = document.createElement('span');
+    sprite.style.backgroundImage = style.getPropertyValue('--cursor-image');
+    sprite.style.setProperty('--cursor-x', style.getPropertyValue('--cursor-x'));
+    burst.append(sprite);
+    (dialog || document.body).append(burst);
+
+    const root = document.documentElement;
+    // Overlap the native cursor and sprite for a paint at each handoff.
+    const afterPaint = callback => requestAnimationFrame(() => requestAnimationFrame(callback));
+    let active = true;
+    afterPaint(() => {
+      if (active && sprite.getClientRects().length) root.classList.add('cursor-bouncing');
+    });
+    const restore = event => {
+      if (!active) return;
+      active = false;
+      root.classList.remove('cursor-bouncing');
+      if (event) sprite.remove();
+      else afterPaint(() => sprite.remove());
+      window.removeEventListener('pointermove', restore);
+      window.removeEventListener('pointerdown', restore, true);
+    };
+    window.addEventListener('pointermove', restore);
+    window.addEventListener('pointerdown', restore, true);
+    // Closing a dialog can cancel the animations midway through a click.
+    const finished = element => Promise.allSettled(element.getAnimations({ subtree: true }).map(a => a.finished));
+    finished(sprite).then(() => restore());
+    finished(burst).then(() => burst.remove());
+  }, true);
+
   const picker = document.querySelector('.focus-picker');
   const selector = picker.querySelector('.selector');
   const cards = [...selector.querySelectorAll('.focus-card')];

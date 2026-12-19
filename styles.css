@@ -32,10 +32,16 @@ body{
   margin:0;min-width:280px;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;
   background:radial-gradient(ellipse at 30% 0%,#31213f,transparent 56rem),var(--bg);
   color:var(--text);font:16px/1.55 Inter,system-ui,sans-serif;
-  cursor:url('./assets/images/cursor-green.png') 2 2,auto;
+  --cursor-image:url('./assets/images/cursor-green.png');
+  --cursor-x:2px;
+  cursor:var(--cursor-image) 2 2,auto;
 }
 button,a{-webkit-tap-highlight-color:transparent}
-a[href],button:enabled,.focus-card:is(.is-previous,.is-next){cursor:url('./assets/images/cursor-green-pointer.png') 12 2,pointer}
+a[href],button:enabled,.focus-card:is(.is-previous,.is-next){
+  --cursor-image:url('./assets/images/cursor-green-pointer.png');
+  --cursor-x:12px;
+  cursor:var(--cursor-image) 12 2,pointer;
+}
 a{color:inherit;text-decoration:none}
 button{font:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:5px}
